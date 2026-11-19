@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% block head %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width" />
+    <title>CHKLTV</title>
+
+
+    {% endblock %}
+</head>
+<body>
+    {% block body %}
+    <h1>ThisIsBase</h1>
+
+    {% endblock %}
+    {% for component in components | default([]) %}
+        {% include component %}
+    {% endfor %}
+</body>
+
+</html>
