@@ -9,6 +9,7 @@ wheels/
 # Virtual environments
 .venv
 src/samples/
+test/
 
 # Testing, linting, and type-checking caches
 .pytest_cache/
@@ -21,6 +22,7 @@ htmlcov/
 .DS_Store
 .vscode/
 .idea/
+.zed/
 
 # Secrets and local environment variables
 .env
