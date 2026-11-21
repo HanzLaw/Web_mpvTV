@@ -3,3 +3,16 @@
 
 
 <h1>ThisIsPlayer</h1>
+<button id="PlayBtn" type="button">play</button>
+<button id="StopBtn" type="button">stop</button>
+
+
+<script>
+  document.getElementById('PlayBtn').addEventListener('click',() => {
+    fetch('/playbtn', {method: 'POST'});
+  });
+  document.getElementById('StopBtn').addEventListener('click',() => {
+    fetch('/stopbtn', {method: 'POST'});
+  });
+
+</script>

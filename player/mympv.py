@@ -16,11 +16,7 @@ from flask import Blueprint, render_template
 #
 # def wait():
 #     player.wait_for_playback()
-
-print("thisismympv")
-mpvbp = Blueprint('mpvbp', __name__, template_folder='templates')
-
-
+#
 class Myplayer:
     def __init__(self):
         self.player = mpv.MPV(
@@ -29,6 +25,7 @@ class Myplayer:
             hwdec="auto",
             log_handler=print,
             loglevel="warn",
+            ytdl=True,
         )
 
 
@@ -36,5 +33,31 @@ class Myplayer:
         path = SAMPLES_DIR / filename
         self.player.play(str(path))
 
+    def stop(self):
+        self.player.stop()
+
     def wait(self):
         self.player.wait_for_playback()
+
+tvplr = Myplayer()
+
+print("thisismympv")
+mpvbp = Blueprint('mpvbp', __name__, template_folder='templates')
+
+# @mpvbp.route('/playbtn', methods=['POST'])
+# def plaympv():
+#     tvplr = Myplayer()
+#     tvplr.play("iphone6s_4k.mov")
+#     tvplr.wait()
+#     return '', 204
+
+
+@mpvbp.route('/<playbackaction>', methods=['POST'])
+def actionmpv(playbackaction):
+    match playbackaction:
+        case "playbtn":
+            tvplr.play("iphone6s_4k.mov")
+        case "stopbtn":
+            tvplr.stop()
+    tvplr.wait()
+    return '', 204
