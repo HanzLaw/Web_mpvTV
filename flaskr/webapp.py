@@ -1,12 +1,12 @@
 
 from flask import Flask, render_template
+from player import mympv
 
 
 print("im flaskapp")
 
 app = Flask(__name__)
 
-from player import mympv
 app.register_blueprint(mympv.mpvbp)
 
 components = [

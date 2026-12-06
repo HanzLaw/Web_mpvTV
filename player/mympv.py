@@ -16,7 +16,7 @@ from flask import Blueprint, render_template
 #
 # def wait():
 #     player.wait_for_playback()
-#
+
 class Myplayer:
     def __init__(self):
         self.player = mpv.MPV(
@@ -39,8 +39,14 @@ class Myplayer:
     def wait(self):
         self.player.wait_for_playback()
 
-tvplr = Myplayer()
+    def is_alive(self) -> bool:
+        if self.player.core_shutdown or self.player._event_thread is None:
+            return False
+        return True
 
+
+tvplr = Myplayer()
+# if tvplr.is_alive(): print("mpvalive")
 print("thisismympv")
 mpvbp = Blueprint('mpvbp', __name__, template_folder='templates')
 
@@ -50,6 +56,7 @@ mpvbp = Blueprint('mpvbp', __name__, template_folder='templates')
 #     tvplr.play("iphone6s_4k.mov")
 #     tvplr.wait()
 #     return '', 204
+
 
 
 @mpvbp.route('/<playbackaction>', methods=['POST'])
